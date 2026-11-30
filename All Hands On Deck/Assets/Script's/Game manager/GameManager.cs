@@ -15,7 +15,7 @@ public class TestGM : MonoBehaviour
 
     public bool paused = false;
 
-    public Image healthBar;
+    public Image enemyHealthBar;
 
     public EnemyShip enemy;
 
@@ -33,7 +33,7 @@ public class TestGM : MonoBehaviour
             //player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
             enemy = GameObject.FindGameObjectWithTag("Enemy Ship").GetComponent<EnemyShip>();
             PauseMenu = GameObject.FindGameObjectWithTag("Pause");
-            healthBar = GameObject.Find("HB").GetComponent<Image>();
+            enemyHealthBar = GameObject.Find("Enemy Health Fill").GetComponent<Image>();
 
             PauseMenu.SetActive(false);
 
@@ -48,6 +48,7 @@ public class TestGM : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //healthBar.fillAmount--;
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
             if (paused)
@@ -63,7 +64,7 @@ public class TestGM : MonoBehaviour
                 PauseMenu.SetActive(false);
             }
 
-            //healthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
+            enemyHealthBar.fillAmount = (float)this.enemy.health / (float)this.enemy.maxHealth;
 
             /*if (enemyCount <= 0)
             {
@@ -89,7 +90,8 @@ public class TestGM : MonoBehaviour
 
             */
         }
-        healthBar.fillAmount = (float)enemy.health/* / (float)enemy.maxHealth*/;
+        //healthBar.fillAmount = (float)enemy.health/* / (float)enemy.maxHealth*/;
+
     }
 
     public void Pause()
