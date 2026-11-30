@@ -64,7 +64,7 @@ public class TestGM : MonoBehaviour
                 PauseMenu.SetActive(false);
             }
 
-            enemyHealthBar.fillAmount = (float)this.enemy.health / (float)this.enemy.maxHealth;
+            enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
 
             /*if (enemyCount <= 0)
             {

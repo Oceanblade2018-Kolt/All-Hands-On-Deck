@@ -113,7 +113,13 @@ public class ShipController : MonoBehaviour
             {
                 if (hit.collider != null && hit.collider.gameObject == obj)
                 {
-                    enemy.health--;
+                    EnemyShip enemy = obj.GetComponentInParent<EnemyShip>();
+                    if (enemy != null)
+                    {
+                        enemy.health -= 1;
+                        Debug.Log("Enemy Clicked");
+                    }
+
                 }
             }
         }
@@ -123,9 +129,9 @@ public class ShipController : MonoBehaviour
 
     private void DeactivateAllMoveUI()
     {
-        foreach (GameObject obj in AllMoveUI)
+        foreach (GameObject moveUI in AllMoveUI)
         {
-            obj.SetActive(false);
+            moveUI.SetActive(false);
         }
     }
 
