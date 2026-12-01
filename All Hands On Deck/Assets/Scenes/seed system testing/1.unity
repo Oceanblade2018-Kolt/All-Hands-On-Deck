@@ -713,6 +713,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1037522498390440381, guid: 0acf307e94e19e44b9fe915323f9038b, type: 3}
+      propertyPath: paused
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1037522498390440381, guid: 0acf307e94e19e44b9fe915323f9038b, type: 3}
+      propertyPath: PauseMenu
+      value: 
+      objectReference: {fileID: 1039289219}
     - target: {fileID: 2023565699523670151, guid: 0acf307e94e19e44b9fe915323f9038b, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -1030,6 +1038,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fb542b9b2df720b4c93c3a7dad550eff, type: 3}
+--- !u!1 &1039289219 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4073583182630048566, guid: 9c3c9feb6642f5e40abb096e2b38cf95, type: 3}
+  m_PrefabInstance: {fileID: 38926320}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1099595862
 PrefabInstance:
   m_ObjectHideFlags: 0
