@@ -11,14 +11,12 @@ public class ShopTest : MonoBehaviour
 
     public Image coin;
 
-    public bool Shoppe = false;
+    public bool Shopping = false;
 
     void Start()
     {
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
-            ShopMenu = GameObject.FindGameObjectWithTag("Pause");
-
             ShopMenu.SetActive(false);
         }
     }
@@ -27,7 +25,7 @@ public class ShopTest : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
-            if (Shoppe)
+            if (Shopping)
             {
                 ShopMenu.SetActive(true);
             }
@@ -38,11 +36,11 @@ public class ShopTest : MonoBehaviour
         }
     }
 
-    public void Shopping()
+    public void Shoppe()
     {
-        Shoppe = !Shoppe;
+        Shopping = !Shopping;
 
-        if (Shoppe)
+        if (Shopping)
         {
             Time.timeScale = 0;
         }
@@ -51,6 +49,6 @@ public class ShopTest : MonoBehaviour
             Time.timeScale = 1;
         }
 
-        ShopMenu.SetActive(Shoppe);
+        ShopMenu.SetActive(Shopping);
     }
 }
