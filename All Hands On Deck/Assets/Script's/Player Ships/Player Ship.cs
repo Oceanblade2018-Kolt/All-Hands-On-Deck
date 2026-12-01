@@ -30,18 +30,29 @@ public class ShipController : MonoBehaviour
 
     EnemyShip enemy;
 
+    public Transform healthLocation;
+
+    public Camera camera;
+
+    public Canvas canvas;
+
+    private RectTransform rectTransform;
+
     //GameObject MoveDetector;
 
     private bool shipClicked = false;
 
-    private void Start()
+    private void Awake()
+    {
+        
+    }
+
+    void Start()
     {
         DeactivateAllMoveUI();
-        //TopMoveUI.SetActive(shipClicked);
-        //BottomMoveUI.SetActive(shipClicked);
-        //LeftMoveUI.SetActive(shipClicked);
-        //RightMoveUI.SetActive(shipClicked);
-        //MoveDetector = GameObject.FindGameObjectsWithTag("Move Spaces");
+        DeactivateAllAttackUI();
+
+        rectTransform = GetComponent<RectTransform>();
     }
 
     void Update()
@@ -85,7 +96,7 @@ public class ShipController : MonoBehaviour
 
 
             }*/
-            if (hit.collider != null && hit.collider.gameObject == LeftMoveUI)
+            if (hit.collider != null && hit.collider.gameObject == this.LeftMoveUI)
             {
                 this.transform.position = LeftMoveUI.transform.position;
                 DeactivateAllMoveUI();
@@ -118,6 +129,7 @@ public class ShipController : MonoBehaviour
                     {
                         enemy.health -= 1;
                         Debug.Log("Enemy Clicked");
+                        DeactivateAllAttackUI();
                     }
 
                 }
@@ -223,6 +235,14 @@ public class ShipController : MonoBehaviour
         {
             obj.SetActive(false);
         }*/
+    }
+
+    private void DeactivateAllAttackUI()
+    {
+        foreach (GameObject obj in EnemysAttackOutline)
+        {
+            obj.SetActive(false);
+        }
     }
 
 }
