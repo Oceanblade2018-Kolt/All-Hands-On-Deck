@@ -58,7 +58,7 @@ public class ShipController : MonoBehaviour
     void Update()
     {
 
-        EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
+        //EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
 
         /*if (topMoveDetection.TopDetected)
         {
@@ -227,6 +227,7 @@ public class ShipController : MonoBehaviour
         foreach (GameObject obj in EnemysAttackOutline)
         {
             obj.SetActive(true);
+            Debug.Log("Right Button Clicked");
         }
 
 

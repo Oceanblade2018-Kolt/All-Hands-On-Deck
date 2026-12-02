@@ -2,12 +2,15 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class GM2 : MonoBehaviour
 {
     //public PlayerController player;
 
     public GameObject PauseMenu;
+
+    public PlayerInput PI;
 
     public bool paused = false;
 
@@ -28,6 +31,7 @@ public class GM2 : MonoBehaviour
             enemy = GameObject.FindGameObjectWithTag("Enemy Ship").GetComponent<EnemyShip>();
             PauseMenu = GameObject.FindGameObjectWithTag("Pause");
             enemyHealthBar = GameObject.Find("Enemy Health Fill").GetComponent<Image>();
+            PI = GetComponent<PlayerInput>();
 
             PauseMenu.SetActive(false);
 
