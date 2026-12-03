@@ -20,7 +20,7 @@ public class LeftMoveDetector : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.name == "DetectZone")
+        if (collision.gameObject.tag == "Move Spaces")
         {
             Debug.Log("Left Move Is Detecting Move Space");
             LeftDetected = true;

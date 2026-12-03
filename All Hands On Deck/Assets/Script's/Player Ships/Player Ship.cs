@@ -17,6 +17,8 @@ public class ShipController : MonoBehaviour
 
     public GameObject[] AllMoveUI;
 
+    public GameObject[] detectionOverlay;
+
     public Button move;
 
     public TopMoveDetector topMoveDetection;
@@ -49,8 +51,11 @@ public class ShipController : MonoBehaviour
 
     void Start()
     {
+        detectionOverlay = GameObject.FindGameObjectsWithTag("Move Spaces");
+        EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
+
         DeactivateAllMoveUI();
-        DeactivateAllAttackUI();
+        //DeactivateAllAttackUI();
 
         rectTransform = GetComponent<RectTransform>();
     }
@@ -69,7 +74,7 @@ public class ShipController : MonoBehaviour
             Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);
 
-
+            Debug.Log(hit.collider.gameObject);
             /*if (hit.collider != null && hit.collider.gameObject == gameObject)
             {
                 shipClicked = !shipClicked;
@@ -96,7 +101,7 @@ public class ShipController : MonoBehaviour
 
 
             }*/
-            if (hit.collider != null && hit.collider.gameObject == this.LeftMoveUI)
+            if (hit.collider != null && hit.collider.gameObject == LeftMoveUI)
             {
                 this.transform.position = LeftMoveUI.transform.position;
                 DeactivateAllMoveUI();
@@ -120,7 +125,7 @@ public class ShipController : MonoBehaviour
                 DeactivateAllMoveUI();
                 Debug.Log("Bottom Move UI Clicked");
             }
-            foreach (GameObject obj in EnemysAttackOutline)
+            /*foreach (GameObject obj in EnemysAttackOutline)
             {
                 if (hit.collider != null && hit.collider.gameObject == obj)
                 {
@@ -133,7 +138,7 @@ public class ShipController : MonoBehaviour
                     }
 
                 }
-            }
+            }*/
         }
 
 
@@ -144,6 +149,10 @@ public class ShipController : MonoBehaviour
         foreach (GameObject moveUI in AllMoveUI)
         {
             moveUI.SetActive(false);
+        }
+        foreach (GameObject detect in detectionOverlay)
+        {
+            detect.SetActive(true);
         }
     }
 
@@ -170,6 +179,11 @@ public class ShipController : MonoBehaviour
             //if (hit.collider != null && hit.collider.gameObject == gameObject)
             //{
         shipClicked = !shipClicked;
+        Debug.Log("First Change:" + shipClicked);
+        foreach (GameObject detect in detectionOverlay)
+        {
+            detect.SetActive(true);
+        }
 
         if (topMoveDetection.TopDetected)
             TopMoveUI.SetActive(shipClicked);
@@ -191,33 +205,12 @@ public class ShipController : MonoBehaviour
         else
             RightMoveUI.SetActive(false);
         shipClicked = !shipClicked;
+        Debug.Log("Second Change:" + shipClicked);
+        foreach (GameObject detect in detectionOverlay)
+        {
+            detect.SetActive(false);
+        }
 
-        //}
-        /*if (hit.collider != null && hit.collider.gameObject == LeftMoveUI)
-        {
-            this.transform.position = LeftMoveUI.transform.position;
-            DeactivateAllMoveUI();
-            Debug.Log("Left Move UI Clicked");
-        }
-        if (hit.collider != null && hit.collider.gameObject == RightMoveUI)
-        {
-            this.transform.position = RightMoveUI.transform.position;
-            DeactivateAllMoveUI();
-            Debug.Log("Right Move UI Clicked");
-        }
-        if (hit.collider != null && hit.collider.gameObject == TopMoveUI)
-        {
-            this.transform.position = TopMoveUI.transform.position;
-            DeactivateAllMoveUI();
-            Debug.Log("Top Move UI Clicked");
-        }
-        if (hit.collider != null && hit.collider.gameObject == BottomMoveUI)
-        {
-            this.transform.position = BottomMoveUI.transform.position;
-            DeactivateAllMoveUI();
-            Debug.Log("Bottom Move UI Clicked");
-        }*/
-        //}
 
 
     }
@@ -238,12 +231,12 @@ public class ShipController : MonoBehaviour
         }*/
     }
 
-    private void DeactivateAllAttackUI()
+    /*private void DeactivateAllAttackUI()
     {
         foreach (GameObject obj in EnemysAttackOutline)
         {
             obj.SetActive(false);
         }
-    }
+    }*/
 
 }
