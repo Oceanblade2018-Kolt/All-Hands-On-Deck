@@ -30,7 +30,7 @@ public class GM2 : MonoBehaviour
             //player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
             enemy = GameObject.FindGameObjectWithTag("Enemy Ship").GetComponent<EnemyShip>();
             PauseMenu = GameObject.FindGameObjectWithTag("Pause");
-            enemyHealthBar = GameObject.Find("Enemy Health Fill").GetComponent<Image>();
+            //enemyHealthBar = GameObject.Find("Enemy Health Fill").GetComponent<Image>();
             PI = GetComponent<PlayerInput>();
 
             PauseMenu.SetActive(false);
@@ -56,7 +56,7 @@ public class GM2 : MonoBehaviour
                 PauseMenu.SetActive(false);
             }
 
-            enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
+            //enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
 
             /*if (enemyCount <= 0)
             {
