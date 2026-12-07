@@ -74,7 +74,7 @@ public class ShipController : MonoBehaviour
             Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);
 
-            Debug.Log(hit.collider.gameObject);
+            //Debug.Log(hit.collider.gameObject);
             /*if (hit.collider != null && hit.collider.gameObject == gameObject)
             {
                 shipClicked = !shipClicked;

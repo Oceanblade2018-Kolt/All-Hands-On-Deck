@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class EnemyShip : MonoBehaviour
 {
+    AlphaEnemy1 alpha1;
 
     public float health = 3f;
     public float maxHealth = 3f;
@@ -25,9 +26,10 @@ public class EnemyShip : MonoBehaviour
     void Start()
     {
         EAO = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
+        //alpha1.healthBar1 = gameObject.transform.Find("Health_bar1");
         DeactivateEAO();
 
-        //GameObject p = 
+        //GameObject p =
 
         Initialize();
 
@@ -47,6 +49,7 @@ public class EnemyShip : MonoBehaviour
                     if (hit.collider != null && hit.collider.gameObject == obj)
                     {
                         EnemyShip enemy = obj.GetComponentInParent<EnemyShip>();
+                        //AlphaEnemy1 ae1 = obj.GetComponentInParent<AlphaEnemy1>();
                         if (enemy != null)
                         {
                             TakeDamage();
@@ -54,8 +57,21 @@ public class EnemyShip : MonoBehaviour
                             Debug.Log("Enemy Clicked");
                             DeactivateEAO();
                         }
+                        if (alpha1 != null)
+                        {
+                            //alpha1.health1--;
+                            alpha1.TakeDamage1();
+                            //DeactivateEAO();
+                            Debug.Log("Alpha Enemy 1 was clicked");
+                        }
 
                     }
+                    /*else
+                    {
+                    DeactivateEAO();
+                    if (alpha1 != null)
+                    alpha1.alphaBool = false;
+                    }*/
                 }
 
 
@@ -75,12 +91,16 @@ public class EnemyShip : MonoBehaviour
 
     }
 
-    private void DeactivateEAO()
+    public void DeactivateEAO()
     {
         foreach (GameObject obj in EAO)
         {
             obj.SetActive(false);
         }
+        /*foreach (GameObject obj in alpha1.EAO1)
+        {
+        obj.SetActive(false);
+        }*/
     }
 
     public void Attack()
@@ -91,12 +111,16 @@ public class EnemyShip : MonoBehaviour
             obj.SetActive(true);
             Debug.Log("Right Button Clicked");
         }
+        /*foreach (GameObject obj in alpha1.EAO1)
+        {
+        obj.SetActive(true);
+        }*/
 
 
 
         /*foreach (GameObject obj in EnemysAttackOutline)
         {
-            obj.SetActive(false);
+        obj.SetActive(false);
         }*/
     }
 

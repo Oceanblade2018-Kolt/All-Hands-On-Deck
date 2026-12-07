@@ -391,6 +391,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy Ship
       objectReference: {fileID: 0}
+    - target: {fileID: 1090072817245132477, guid: c14099ce920f0844f8552e28169639e1, type: 3}
+      propertyPath: EAO.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1090072817245132477, guid: c14099ce920f0844f8552e28169639e1, type: 3}
+      propertyPath: 'EAO.Array.data[1]'
+      value: 
+      objectReference: {fileID: 478580525}
     - target: {fileID: 5617244543749541930, guid: c14099ce920f0844f8552e28169639e1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.999964
@@ -472,6 +480,11 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!1 &478580525 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7511649977812042208, guid: c14099ce920f0844f8552e28169639e1, type: 3}
+  m_PrefabInstance: {fileID: 1804936226}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &494947605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1433,17 +1446,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1918340905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &818839778 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1090072817245132477, guid: c14099ce920f0844f8552e28169639e1, type: 3}
-  m_PrefabInstance: {fileID: 1804936226}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f6d1643778a9124aa505865eab4439f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyShip
 --- !u!58 &826826298
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2250,6 +2252,29 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.25
+--- !u!1 &1333073122 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 26971822662398070, guid: c14099ce920f0844f8552e28169639e1, type: 3}
+  m_PrefabInstance: {fileID: 1804936226}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1333073125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1333073122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20a2f91695320b440aa15384ae483df0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlphaEnemy1
+  health1: 3
+  maxHealth1: 3
+  EAO1: []
+  alphaBool: 0
+  healthBar1: {fileID: 1403315672}
+  _healthBarOriginalScale1: {x: 0, y: 0, z: 0}
 --- !u!1 &1346454528
 GameObject:
   m_ObjectHideFlags: 0
@@ -2481,7 +2506,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 818839778}
+      - m_Target: {fileID: 1580395291}
         m_TargetAssemblyTypeName: EnemyShip, Assembly-CSharp
         m_MethodName: Attack
         m_Mode: 1
@@ -2531,6 +2556,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1387272916}
   m_CullTransparentMesh: 1
+--- !u!4 &1403315672 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6954631397095511410, guid: c14099ce920f0844f8552e28169639e1, type: 3}
+  m_PrefabInstance: {fileID: 1804936226}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1405767397
 GameObject:
   m_ObjectHideFlags: 0
@@ -2702,7 +2732,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1421891410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2767,6 +2797,17 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &1580395291 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1090072817245132477, guid: c14099ce920f0844f8552e28169639e1, type: 3}
+  m_PrefabInstance: {fileID: 84774745}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f6d1643778a9124aa505865eab4439f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShip
 --- !u!1 &1593988317
 GameObject:
   m_ObjectHideFlags: 0
@@ -3069,10 +3110,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 180
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1090072817245132477, guid: c14099ce920f0844f8552e28169639e1, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 26971822662398070, guid: c14099ce920f0844f8552e28169639e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1333073125}
   m_SourcePrefab: {fileID: 100100000, guid: c14099ce920f0844f8552e28169639e1, type: 3}
 --- !u!58 &1844353810
 CircleCollider2D:
