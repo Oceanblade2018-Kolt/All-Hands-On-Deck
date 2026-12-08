@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public class GM3 : MonoBehaviour
 {
-    //public PlayerController player;
+    public ShipController player;
 
     public PlayerInput PI;
 
@@ -22,7 +22,7 @@ public class GM3 : MonoBehaviour
 
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
-            //player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
+            player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
             enemy = GameObject.FindGameObjectWithTag("Enemy Ship").GetComponent<EnemyShip>();
             //enemyHealthBar = GameObject.Find("Enemy Health Fill").GetComponent<Image>();
             PI = GetComponent<PlayerInput>();
