@@ -18,6 +18,9 @@ public class EnemyShip : MonoBehaviour
     [SerializeField] public Transform healthBar;
     public Vector3 _healthBarOriginalScale;
 
+    public static System.Random AttackingRND = new System.Random();
+
+    public int AttackingInt;
 
     private void Awake()
     {
@@ -88,6 +91,17 @@ public class EnemyShip : MonoBehaviour
             Destroy(gameObject);
         }
 
+
+    }
+
+    public void AttackPlayer()
+    {
+        AttackingInt = AttackingRND.Next(0, 2);
+        Debug.Log("Random Number: " +  AttackingInt);
+        if (AttackingInt == 1)
+        {
+
+        }
 
     }
 

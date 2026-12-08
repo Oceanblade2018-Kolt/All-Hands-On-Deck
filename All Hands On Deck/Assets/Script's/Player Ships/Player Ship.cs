@@ -44,6 +44,8 @@ public class ShipController : MonoBehaviour
 
     private bool shipClicked = false;
 
+    public bool moved = false;
+
     private void Awake()
     {
         
