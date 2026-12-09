@@ -11,6 +11,8 @@ public class EnemyShip : MonoBehaviour
     public float health = 3f;
     public float maxHealth = 3f;
 
+    public bool enemyMoved = false;
+
     public GameObject HB;
 
     public GameObject[] EAO;
@@ -19,8 +21,10 @@ public class EnemyShip : MonoBehaviour
     public Vector3 _healthBarOriginalScale;
 
     public static System.Random AttackingRND = new System.Random();
+    public static System.Random MovingRND = new System.Random();
 
     public int AttackingInt;
+    public int MovingInt;
 
     private void Awake()
     {
@@ -98,6 +102,28 @@ public class EnemyShip : MonoBehaviour
     {
         AttackingInt = AttackingRND.Next(0, 2);
         Debug.Log("Random Number: " +  AttackingInt);
+        if (AttackingInt == 0)
+        {
+            MovingInt = MovingRND.Next(0, 4);
+            if (MovingInt == 0)
+            {
+                //this.transform.position.up
+            }
+            else if (MovingInt == 1)
+            {
+
+            }
+            else if (MovingInt == 2)
+            {
+
+            }
+            else if (MovingInt == 3)
+            {
+
+            }
+
+
+        }
         if (AttackingInt == 1)
         {
 
@@ -163,7 +189,7 @@ public class EnemyShip : MonoBehaviour
         healthBar.localScale = scale;
     }
 
-    public void Initialize(/*float healthMultiplier*/)
+    public void Initialize(/*float healthMultiplier*/) 
     {
         //_hasBeenCounted = false;
         //_maxLives = data.lives * healthMultiplier;

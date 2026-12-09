@@ -2457,7 +2457,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31875dea49e6e784881e74827b336b12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GM2
-  PauseMenu: {fileID: 0}
+  player: {fileID: 228013872706492736}
+  PauseMenu: {fileID: 6907269458646358221}
   PI: {fileID: 0}
   paused: 0
   enemyHealthBar: {fileID: 0}
@@ -3231,8 +3232,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -730.04095, y: -213.00914}
-  m_SizeDelta: {x: 697.4821, y: 440.6183}
+  m_AnchoredPosition: {x: -1856.523, y: -1020.3939}
+  m_SizeDelta: {x: 127.0364, y: 119.2104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1794176246
 MonoBehaviour:
