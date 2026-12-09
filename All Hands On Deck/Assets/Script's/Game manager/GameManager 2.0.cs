@@ -27,8 +27,11 @@ public class GM2 : MonoBehaviour
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
             player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
+
             enemy = GameObject.FindGameObjectWithTag("Enemy Ship").GetComponent<EnemyShip>();
+
             PauseMenu = GameObject.FindGameObjectWithTag("Pause");
+
             //enemyHealthBar = GameObject.Find("Enemy Health Fill").GetComponent<Image>();
             PI = GetComponent<PlayerInput>();
 
@@ -87,16 +90,12 @@ public class GM2 : MonoBehaviour
     {
         paused = !paused;
 
-        Cursor.visible = paused;
-
         if (paused)
         {
-            Cursor.lockState = CursorLockMode.None;
             Time.timeScale = 0;
         }
         else
         {
-            Cursor.lockState = CursorLockMode.Locked;
             Time.timeScale = 1;
         }
 
