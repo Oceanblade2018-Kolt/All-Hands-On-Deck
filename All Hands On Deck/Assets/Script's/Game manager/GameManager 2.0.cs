@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class GM2 : MonoBehaviour
 {
-    public ShipController player;
+    //ShipController player;
 
     public GameObject PauseMenu;
 
@@ -26,7 +26,7 @@ public class GM2 : MonoBehaviour
 
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
-            player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
+           //player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
             enemy = GameObject.FindGameObjectWithTag("Enemy Ship").GetComponent<EnemyShip>();
             PauseMenu = GameObject.FindGameObjectWithTag("Pause");
             //enemyHealthBar = GameObject.Find("Enemy Health Fill").GetComponent<Image>();

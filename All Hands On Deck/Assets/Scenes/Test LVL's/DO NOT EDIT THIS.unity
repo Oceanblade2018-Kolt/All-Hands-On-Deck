@@ -401,11 +401,11 @@ PrefabInstance:
       objectReference: {fileID: 478580525}
     - target: {fileID: 5617244543749541930, guid: c14099ce920f0844f8552e28169639e1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.999964
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5617244543749541930, guid: c14099ce920f0844f8552e28169639e1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.485985
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5617244543749541930, guid: c14099ce920f0844f8552e28169639e1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2457,7 +2457,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31875dea49e6e784881e74827b336b12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GM2
-  player: {fileID: 228013872706492736}
   PauseMenu: {fileID: 6907269458646358221}
   PI: {fileID: 0}
   paused: 0
@@ -4898,7 +4897,7 @@ GameObject:
   - component: {fileID: 877579476}
   m_Layer: 0
   m_Name: Brig Ship
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

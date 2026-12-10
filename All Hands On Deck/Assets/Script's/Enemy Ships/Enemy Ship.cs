@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 public class EnemyShip : MonoBehaviour
 {
+
+    ShipController player;
+
     AlphaEnemy1 alpha1;
 
     public float health = 3f;
@@ -32,6 +35,7 @@ public class EnemyShip : MonoBehaviour
     }
     void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
         EAO = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
         //alpha1.healthBar1 = gameObject.transform.Find("Health_bar1");
         DeactivateEAO();
@@ -81,14 +85,14 @@ public class EnemyShip : MonoBehaviour
                     }*/
                 }
 
-
+                //player.health -= 2f;
 
             }
+            //player.health -= 2;
+            AttackPlayer();
 
 
-
-
-            Debug.Log("health");
+            //Debug.Log("health");
         }
         else
         {
@@ -101,32 +105,36 @@ public class EnemyShip : MonoBehaviour
     public void AttackPlayer()
     {
         AttackingInt = AttackingRND.Next(0, 2);
-        Debug.Log("Random Number: " +  AttackingInt);
+        //Debug.Log("Random Number: " +  AttackingInt);
         if (AttackingInt == 0)
         {
             MovingInt = MovingRND.Next(0, 4);
+            Debug.Log(MovingInt);
             if (MovingInt == 0)
             {
-                //this.transform.position.up
+                this.transform.localPosition += new Vector3(0f, 1f, 0f);
+                Debug.Log("Down");
+
             }
             else if (MovingInt == 1)
             {
-
+                this.transform.localPosition -= new Vector3(0f, 1f, 0f);
+                Debug.Log("Up");
             }
             else if (MovingInt == 2)
             {
-
+                this.transform.localPosition += new Vector3(1f, 0f, 0f);
             }
             else if (MovingInt == 3)
             {
-
+                this.transform.localPosition -= new Vector3(1f, 0f, 0f);
             }
 
 
         }
         if (AttackingInt == 1)
         {
-
+            player.health -= 1f;
         }
 
     }
