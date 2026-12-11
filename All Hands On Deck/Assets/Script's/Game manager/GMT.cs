@@ -17,8 +17,7 @@ public class GMT : MonoBehaviour
 
     public EnemyShip enemy;
 
-    //public bool enemiesGone = false;
-    //public int enemyCount = 0;
+    public int enemyCount = 0; //New2
 
     public int playerCount = 0; //New1 //Work's
 
@@ -36,14 +35,14 @@ public class GMT : MonoBehaviour
 
             PauseMenu.SetActive(false);
 
-            //enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
+            enemyCount = GameObject.FindGameObjectsWithTag("Enemy Ship").Length; //New2
+
+            playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //New1 //Work's //update this in GameManager
         }
     }
 
     void Update()
     {
-        playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //New1 //Work's
-
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
             if (paused)
@@ -52,6 +51,7 @@ public class GMT : MonoBehaviour
 
                 PauseMenu.SetActive(true);
             }
+
             else
             {
                 Time.timeScale = 1;
@@ -66,29 +66,27 @@ public class GMT : MonoBehaviour
 
             //enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
 
-            /*if (enemyCount <= 0)
+            if (enemyCount <= 0) //New2
             {
-                enemiesGone = true;
-            }*/
+                Debug.Log("hello");
+                // here you would put what happens when all enemies die weather go to next scene or start next wave/round foe example
+                LoadLevel(3);
+            }
 
-            /* 
-
+            /*
             If you wanted to indicate some powerup in UI text do something like this
             if (player.jumpBoostActivated)
             {
                 boostText.text = "Jump Boost Activated";
 
                 healthBar.enabled = true;
-
-
             }
+
             else
             {
                 boostText.text = "";
                 healthBar.enabled = false;
-            }
-
-            */
+            }*/
         }
     }
 
