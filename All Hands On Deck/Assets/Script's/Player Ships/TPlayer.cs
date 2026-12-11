@@ -55,7 +55,6 @@ public class TPlayer : MonoBehaviour
 
     void Start()
     {
-
         detectionOverlay = GameObject.FindGameObjectsWithTag("Move Spaces");
         EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
 
@@ -69,6 +68,8 @@ public class TPlayer : MonoBehaviour
     {
         if (health <= 0f) //New1 //Work's
         {
+            GameObject.Find("GMT").GetComponent<GMT>().playerCount--; // ("GMT") has to be the name of the game object //update this in playerController
+
             Destroy(gameObject);
         }
 
@@ -107,9 +108,8 @@ public class TPlayer : MonoBehaviour
                     RightMoveUI.SetActive(shipClicked);
                 else
                     RightMoveUI.SetActive(false);
-
-
             }*/
+
             if (hit.collider != null && hit.collider.gameObject == LeftMoveUI)
             {
                 this.transform.position = LeftMoveUI.transform.position;
@@ -145,12 +145,9 @@ public class TPlayer : MonoBehaviour
                         Debug.Log("Enemy Clicked");
                         DeactivateAllAttackUI();
                     }
-
                 }
             }*/
         }
-
-
     }
 
     private void DeactivateAllMoveUI()
@@ -220,16 +217,14 @@ public class TPlayer : MonoBehaviour
             detect.SetActive(false);
         }
     }
+
     public void Attack()
     {
-
         foreach (GameObject obj in EnemysAttackOutline)
         {
             obj.SetActive(true);
             Debug.Log("Right Button Clicked");
         }
-
-
 
         /*foreach (GameObject obj in EnemysAttackOutline)
         {

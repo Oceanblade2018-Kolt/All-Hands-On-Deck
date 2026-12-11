@@ -9,15 +9,12 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu's/Main Menu.unity
     guid: 1638a4cc9ec3a01438d09ad5c7ba853f
   - enabled: 1
-    path: Assets/Scenes/Test LVL's/DO NOT EDIT THIS.unity
-    guid: d6d198046f08fec4095f6490235c6511
-  - enabled: 0
-    path: Assets/Scenes/Test LVL's/Test LVL.unity
-    guid: 8bbda47f80d345540a969f996bbb1c03
-  - enabled: 0
-    path: Assets/Scenes/seed system testing (cancelled)/1.unity
-    guid: 1d9b1d8e08f5cd64eb4aea1e4f45f739
-  - enabled: 0
-    path: Assets/Scenes/Build LVL'S/UIT.unity
-    guid: 592ce560e889a5143b7407e2ec9c0cc8
+    path: Assets/Scenes/LVL'S/LVLMain.unity
+    guid: 599948d4a536d894a88fbb95f16084ca
+  - enabled: 1
+    path: Assets/Scenes/Menu's/Game over.unity
+    guid: be770d5469353794ab64a9418c17b12a
+  - enabled: 1
+    path: Assets/Scenes/Menu's/You win.unity
+    guid: 6f0856eb4759ca94c9bff82fa7a56b7e
   m_configObjects: {}
