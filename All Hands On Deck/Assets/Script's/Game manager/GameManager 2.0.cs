@@ -20,6 +20,8 @@ public class GM2 : MonoBehaviour
     //public bool enemiesGone = false;
     //public int enemyCount = 0;
 
+    public int playerCount = 0; //player health/death
+
     void Start()
     {
         Time.timeScale = 1;
@@ -40,6 +42,8 @@ public class GM2 : MonoBehaviour
 
     void Update()
     {
+        playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //player health/death
+
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
             if (paused)
@@ -53,6 +57,11 @@ public class GM2 : MonoBehaviour
                 Time.timeScale = 1;
 
                 PauseMenu.SetActive(false);
+            }
+
+            if (playerCount <= 0) //player health/death
+            {
+                LoadLevel(2);
             }
 
             //enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;

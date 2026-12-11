@@ -64,6 +64,10 @@ public class ShipController : MonoBehaviour
 
     void Update()
     {
+        if (health <= 0f) //player health/death
+        {
+            Destroy(gameObject);
+        }
 
         //EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
 

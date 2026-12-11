@@ -69,7 +69,7 @@ public class TPlayer : MonoBehaviour
     {
         if (health <= 0f) //New1 //Work's
         {
-            Die();
+            Destroy(gameObject);
         }
 
         //EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
@@ -244,9 +244,4 @@ public class TPlayer : MonoBehaviour
             obj.SetActive(false);
         }
     }*/
-
-    void Die() //New1 //Work's
-    {
-        Destroy(gameObject);
-    }
 }
