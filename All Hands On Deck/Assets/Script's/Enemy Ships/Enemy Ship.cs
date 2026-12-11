@@ -16,6 +16,8 @@ public class EnemyShip : MonoBehaviour
 
     public bool enemyMoved = false;
 
+    public bool EnemyCanAttack = false;
+
     public GameObject HB;
 
     public GameObject[] EAO;
@@ -89,7 +91,13 @@ public class EnemyShip : MonoBehaviour
 
             }
             //player.health -= 2;
-            AttackPlayer();
+            if (EnemyCanAttack)
+            {
+                AttackPlayer();
+                EnemyCanAttack = false;
+                player.PlayerCanAttack = true;
+            }
+
 
 
             //Debug.Log("health");

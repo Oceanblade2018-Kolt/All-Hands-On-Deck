@@ -46,6 +46,8 @@ public class ShipController : MonoBehaviour
 
     public bool moved = false;
 
+    public bool PlayerCanAttack = true;
+
     private void Awake()
     {
         
@@ -164,60 +166,64 @@ public class ShipController : MonoBehaviour
 
     public void Move()
     {
-        Debug.Log("Button First Check Passes");
-        /*if (topMoveDetection.TopDetected)
+        if (PlayerCanAttack)
         {
-            Debug.Log("Button ");
-        }*/
-        /*if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);*/
-
-            /*Vector2 detect = TopDetect.transform.position;
-            RaycastHit2D detection = Physics2D.Raycast(detect, Vector2.right, 1f, detectLayer);
-
-            if(detection.collider != null)
+            Debug.Log("Button First Check Passes");
+            /*if (topMoveDetection.TopDetected)
             {
-                Debug.Log("Ray Detected");
+                Debug.Log("Button ");
             }*/
+            /*if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);*/
 
-            //if (hit.collider != null && hit.collider.gameObject == gameObject)
-            //{
-        shipClicked = !shipClicked;
-        Debug.Log("First Change:" + shipClicked);
-        foreach (GameObject detect in detectionOverlay)
-        {
-            detect.SetActive(true);
+                /*Vector2 detect = TopDetect.transform.position;
+                RaycastHit2D detection = Physics2D.Raycast(detect, Vector2.right, 1f, detectLayer);
+
+                if(detection.collider != null)
+                {
+                    Debug.Log("Ray Detected");
+                }*/
+
+                //if (hit.collider != null && hit.collider.gameObject == gameObject)
+                //{
+            shipClicked = !shipClicked;
+            Debug.Log("First Change:" + shipClicked);
+            foreach (GameObject detect in detectionOverlay)
+            {
+                detect.SetActive(true);
+            }
+
+            if (topMoveDetection.TopDetected)
+                TopMoveUI.SetActive(shipClicked);
+            else
+                TopMoveUI.SetActive(false);
+
+            if (bottomDetection.BottomDetected)
+                BottomMoveUI.SetActive(shipClicked);
+            else
+                BottomMoveUI.SetActive(false);
+
+            if (leftMoveDetection.LeftDetected)
+                LeftMoveUI.SetActive(shipClicked);
+            else
+                LeftMoveUI.SetActive(false);
+
+            if (rightMoveDetection.RightDetected)
+                RightMoveUI.SetActive(shipClicked);
+            else
+                RightMoveUI.SetActive(false);
+            shipClicked = !shipClicked;
+            Debug.Log("Second Change:" + shipClicked);
+            foreach (GameObject detect in detectionOverlay)
+            {
+                detect.SetActive(false);
+            }
+
+
+
         }
-
-        if (topMoveDetection.TopDetected)
-            TopMoveUI.SetActive(shipClicked);
-        else
-            TopMoveUI.SetActive(false);
-
-        if (bottomDetection.BottomDetected)
-            BottomMoveUI.SetActive(shipClicked);
-        else
-            BottomMoveUI.SetActive(false);
-
-        if (leftMoveDetection.LeftDetected)
-            LeftMoveUI.SetActive(shipClicked);
-        else
-            LeftMoveUI.SetActive(false);
-
-        if (rightMoveDetection.RightDetected)
-            RightMoveUI.SetActive(shipClicked);
-        else
-            RightMoveUI.SetActive(false);
-        shipClicked = !shipClicked;
-        Debug.Log("Second Change:" + shipClicked);
-        foreach (GameObject detect in detectionOverlay)
-        {
-            detect.SetActive(false);
-        }
-
-
 
     }
     public void Attack()
