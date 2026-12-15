@@ -68,6 +68,8 @@ public class ShipController : MonoBehaviour
     {
         if (health <= 0f) //player health/death
         {
+            GameObject.Find("GMT").GetComponent<GMT>().playerCount--; // ("GMT") has to be the name of the game object //update this in playerController
+
             Destroy(gameObject);
         }
 
