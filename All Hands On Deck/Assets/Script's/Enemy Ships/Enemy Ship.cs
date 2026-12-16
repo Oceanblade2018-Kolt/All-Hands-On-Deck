@@ -69,6 +69,10 @@ public class EnemyShip : MonoBehaviour
                             //health -= 1;
                             Debug.Log("Enemy Clicked");
                             DeactivateEAO();
+                            if (player != null)
+                            {
+                                player.PlayerCanAttack = false;
+                            }
                         }
                         if (alpha1 != null)
                         {
@@ -76,6 +80,10 @@ public class EnemyShip : MonoBehaviour
                             alpha1.TakeDamage1();
                             //DeactivateEAO();
                             Debug.Log("Alpha Enemy 1 was clicked");
+                            if (player != null)
+                            {
+                                player.PlayerCanAttack = false;
+                            }
                         }
 
                     }
@@ -98,6 +106,11 @@ public class EnemyShip : MonoBehaviour
                 player.PlayerCanAttack = true;
             }
 
+            if (!player.PlayerCanAttack)
+            {
+                AttackPlayer();
+                player.PlayerCanAttack = true;
+            }
 
 
             //Debug.Log("health");

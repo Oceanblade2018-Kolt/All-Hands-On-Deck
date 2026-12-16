@@ -10,6 +10,8 @@ public class AlphaEnemy1 : MonoBehaviour
     public float health1 = 3f;
     public float maxHealth1 = 3f;
 
+    ShipController player;
+
     //public GameObject HB;
 
     public GameObject[] EAO1;
@@ -18,6 +20,12 @@ public class AlphaEnemy1 : MonoBehaviour
 
     [SerializeField] public Transform healthBar1;
     public Vector3 _healthBarOriginalScale1;
+
+    public static System.Random AttackingRND = new System.Random();
+    public static System.Random MovingRND = new System.Random();
+
+    public int AttackingInt;
+    public int MovingInt;
 
 
     private void Awake()
@@ -30,6 +38,9 @@ public class AlphaEnemy1 : MonoBehaviour
         //enemyShip.DeactivateEAO();
         //GameObject p =
         EAO1 = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
+        player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
+        enemyShip = GameObject.Find("Enemy Ship").GetComponent<EnemyShip>();
+
         Initialize1();
 
     }
@@ -64,6 +75,10 @@ public class AlphaEnemy1 : MonoBehaviour
                             }*/
                             //}
                             DeactivateEAO1();
+                            if (player != null)
+                            {
+                                player.PlayerCanAttack = false;
+                            }
                         }
 
                     }
@@ -76,8 +91,15 @@ public class AlphaEnemy1 : MonoBehaviour
 
 
 
+            if (!player.PlayerCanAttack)
+            {
+                AlphaAttackPlayer();
+                player.PlayerCanAttack = true;
+            }
+
 
             Debug.Log("health");
+
         }
         else
         {
@@ -148,4 +170,40 @@ public class AlphaEnemy1 : MonoBehaviour
         UpdateHealthBar1();
     }
 
+    public void AlphaAttackPlayer()
+    {
+        AttackingInt = AttackingRND.Next(0, 2);
+        //Debug.Log("Random Number: " +  AttackingInt);
+        if (AttackingInt == 0)
+        {
+            MovingInt = MovingRND.Next(0, 4);
+            Debug.Log(MovingInt);
+            if (MovingInt == 0)
+            {
+                this.transform.localPosition += new Vector3(0f, 1f, 0f);
+                Debug.Log("Down");
+
+            }
+            else if (MovingInt == 1)
+            {
+                this.transform.localPosition -= new Vector3(0f, 1f, 0f);
+                Debug.Log("Up");
+            }
+            else if (MovingInt == 2)
+            {
+                this.transform.localPosition += new Vector3(1f, 0f, 0f);
+            }
+            else if (MovingInt == 3)
+            {
+                this.transform.localPosition -= new Vector3(1f, 0f, 0f);
+            }
+
+
+        }
+        if (AttackingInt == 1)
+        {
+            player.health -= 1f;
+        }
+
+    }
 }
