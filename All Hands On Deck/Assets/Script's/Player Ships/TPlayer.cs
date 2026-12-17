@@ -239,4 +239,18 @@ public class TPlayer : MonoBehaviour
             obj.SetActive(false);
         }
     }*/
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Hazard")
+            Destroy(gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.tag == "Hazard")
+        {
+            Destroy(gameObject);
+        }
+    }
 }

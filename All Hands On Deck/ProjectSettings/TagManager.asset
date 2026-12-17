@@ -12,6 +12,7 @@ TagManager:
   - Enemy Attack Outline
   - Enemy Health Fill
   - GameManager
+  - Hazard
   layers:
   - Default
   - TransparentFX
