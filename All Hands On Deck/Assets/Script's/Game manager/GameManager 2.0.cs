@@ -17,8 +17,7 @@ public class GM2 : MonoBehaviour
 
     public EnemyShip enemy;
 
-    //public bool enemiesGone = false;
-    //public int enemyCount = 0;
+    public int enemyCount = 0;
 
     public int playerCount = 0; //player health/death
 
@@ -36,7 +35,9 @@ public class GM2 : MonoBehaviour
 
             PauseMenu.SetActive(false);
 
-            //enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
+            enemyCount = GameObject.FindGameObjectsWithTag("Enemy Ship").Length;
+
+            playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //player health/death
         }
     }
 
@@ -66,10 +67,10 @@ public class GM2 : MonoBehaviour
 
             //enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
 
-            /*if (enemyCount <= 0)
+            if (enemyCount <= 0)
             {
-                enemiesGone = true;
-            }*/
+                LoadLevel(3);
+            }
 
             /* 
 
