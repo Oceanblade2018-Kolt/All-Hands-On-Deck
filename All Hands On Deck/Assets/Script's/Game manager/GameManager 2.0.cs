@@ -18,8 +18,7 @@ public class GM2 : MonoBehaviour
     public EnemyShip enemy;
 
     //public bool enemiesGone = false;
-
-    public int enemyCount = 0;
+    //public int enemyCount = 0;
 
     public int playerCount = 0; //player health/death
 
@@ -37,14 +36,14 @@ public class GM2 : MonoBehaviour
 
             PauseMenu.SetActive(false);
 
-            enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
-
-            playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //player health/death
+            //enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
         }
     }
 
     void Update()
     {
+        playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //player health/death
+
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
             if (paused)
@@ -67,11 +66,13 @@ public class GM2 : MonoBehaviour
 
             //enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
 
-            if (enemyCount <= 0)
+            /*if (enemyCount <= 0)
             {
-                LoadLevel(3);
-            }
-            /*
+                enemiesGone = true;
+            }*/
+
+            /* 
+
             If you wanted to indicate some powerup in UI text do something like this
             if (player.jumpBoostActivated)
             {

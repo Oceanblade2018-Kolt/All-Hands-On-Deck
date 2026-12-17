@@ -17,7 +17,7 @@ public class GMT : MonoBehaviour
 
     public EnemyShip enemy;
 
-    public int enemyCount = 0; //New2 
+    public int enemyCount = 0; //New2 //Update to main
 
     public int playerCount = 0; //New1 //Work's
 
@@ -35,9 +35,9 @@ public class GMT : MonoBehaviour
 
             PauseMenu.SetActive(false);
 
-            enemyCount = GameObject.FindGameObjectsWithTag("Enemy Ship").Length; //New2 
+            enemyCount = GameObject.FindGameObjectsWithTag("Enemy Ship").Length; //New2 //Update to main
 
-            playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //New1 //Work's //update this in GameManager 
+            playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //New1 //Work's //update this in GameManager //Update to main
         }
     }
 
@@ -66,7 +66,7 @@ public class GMT : MonoBehaviour
 
             //enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
 
-            if (enemyCount <= 0) //New2 
+            if (enemyCount <= 0) //New2 //Update to main
             {
                 Debug.Log("hello");
                 // here you would put what happens when all enemies die weather go to next scene or start next wave/round foe example
