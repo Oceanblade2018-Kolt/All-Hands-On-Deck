@@ -37,7 +37,7 @@ public class GM2 : MonoBehaviour
 
             PauseMenu.SetActive(false);
 
-            enemyCount = GameObject.FindGameObjectsWithTag("Enemy Ship").Length;
+            enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
 
             playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //player health/death
         }
