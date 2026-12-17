@@ -2,13 +2,18 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System;
 
 public class ShipController : MonoBehaviour
 {
+
+    GMT gm;
     public GameObject TopMoveUI;
     public GameObject BottomMoveUI;
     public GameObject LeftMoveUI;
     public GameObject RightMoveUI;
+
+
 
     public GameObject TopDetect;
     public GameObject BottomDetect;
@@ -27,6 +32,7 @@ public class ShipController : MonoBehaviour
     public RightMoveDetector rightMoveDetection;
 
     public float health = 3f;
+    public float maxHealth = 3f;
 
     public GameObject[] EnemysAttackOutline;
 
@@ -48,16 +54,20 @@ public class ShipController : MonoBehaviour
 
     public bool PlayerCanAttack = true;
 
+    public Vector3 _healthBarOriginalScale;
+
+    [SerializeField] public Transform healthBar;
+
     private void Awake()
     {
-        
+        _healthBarOriginalScale = healthBar.localScale;
     }
 
     void Start()
     {
         detectionOverlay = GameObject.FindGameObjectsWithTag("Move Spaces");
         EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
-
+        gm = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GMT>();
         DeactivateAllMoveUI();
         //DeactivateAllAttackUI();
 
@@ -68,11 +78,13 @@ public class ShipController : MonoBehaviour
     {
         if (health <= 0f) //player health/death
         {
-            GameObject.Find("GMT").GetComponent<GMT>().playerCount--; // ("GMT") has to be the name of the game object //update this in playerController
-
+            if (gm != null)
+            {
+                gm.playerCount--; // ("GMT") has to be the name of the game object //update this in playerController
+            }
             Destroy(gameObject);
         }
-
+        UpdatePlayerHealthBar();
         //EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
 
         /*if (topMoveDetection.TopDetected)
@@ -116,24 +128,28 @@ public class ShipController : MonoBehaviour
                 this.transform.position = LeftMoveUI.transform.position;
                 DeactivateAllMoveUI();
                 Debug.Log("Left Move UI Clicked");
+                PlayerCanAttack = false;
             }
             if (hit.collider != null && hit.collider.gameObject == RightMoveUI)
             {
                 this.transform.position = RightMoveUI.transform.position;
                 DeactivateAllMoveUI();
                 Debug.Log("Right Move UI Clicked");
+                PlayerCanAttack = false;
             }
             if (hit.collider != null && hit.collider.gameObject == TopMoveUI)
             {
                 this.transform.position = TopMoveUI.transform.position;
                 DeactivateAllMoveUI();
                 Debug.Log("Top Move UI Clicked");
+                PlayerCanAttack = false;
             }
             if (hit.collider != null && hit.collider.gameObject == BottomMoveUI)
             {
                 this.transform.position = BottomMoveUI.transform.position;
                 DeactivateAllMoveUI();
                 Debug.Log("Bottom Move UI Clicked");
+                PlayerCanAttack = false;
             }
             /*foreach (GameObject obj in EnemysAttackOutline)
             {
@@ -230,11 +246,15 @@ public class ShipController : MonoBehaviour
     }
     public void Attack()
     {
-
-        foreach (GameObject obj in EnemysAttackOutline)
+        if (PlayerCanAttack)
         {
-            obj.SetActive(true);
-            Debug.Log("Right Button Clicked");
+
+            foreach (GameObject obj in EnemysAttackOutline)
+            {
+                obj.SetActive(true);
+                Debug.Log("Right Button Clicked");
+            }
+            
         }
 
 
@@ -252,5 +272,37 @@ public class ShipController : MonoBehaviour
             obj.SetActive(false);
         }
     }*/
+
+    public void PlayerTakeDamage(/*float damage*/)
+    {
+        //if (_hasBeenCounted) return;
+
+        health -= 1;
+        health = Math.Max(health, 0);
+        UpdatePlayerHealthBar();
+
+        if (health <= 0)
+        {
+            //_hasBeenCounted = true;
+            //OnEnemyDestroyed?.Invoke(this);
+            gameObject.SetActive(false);
+        }
+    }
+
+    private void UpdatePlayerHealthBar()
+    {
+        float healthPercent = health / maxHealth;
+        Vector3 scale = _healthBarOriginalScale;
+        scale.x = _healthBarOriginalScale.x * healthPercent;
+        healthBar.localScale = scale;
+    }
+
+    public void InitializePlayer(/*float healthMultiplier*/)
+    {
+        //_hasBeenCounted = false;
+        //_maxLives = data.lives * healthMultiplier;
+        health = maxHealth;
+        UpdatePlayerHealthBar();
+    }
 
 }
