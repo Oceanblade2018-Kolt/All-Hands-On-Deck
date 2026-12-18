@@ -93,6 +93,7 @@ public class EnemyShip : MonoBehaviour
                     if (alpha1 != null)
                     alpha1.alphaBool = false;
                     }*/
+                    //
                 }
 
                 //player.health -= 2f;
@@ -105,12 +106,15 @@ public class EnemyShip : MonoBehaviour
                 EnemyCanAttack = false;
                 player.PlayerCanAttack = true;
             }
-
-            if (!player.PlayerCanAttack)
+            if (player != null)
             {
-                AttackPlayer();
-                player.PlayerCanAttack = true;
+                if (!player.PlayerCanAttack)
+                {
+                    AttackPlayer();
+                    player.PlayerCanAttack = true;
+                }
             }
+
 
 
             //Debug.Log("health");

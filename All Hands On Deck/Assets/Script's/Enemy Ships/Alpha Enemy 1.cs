@@ -90,12 +90,15 @@ public class AlphaEnemy1 : MonoBehaviour
             }
 
 
-
-            if (!player.PlayerCanAttack)
+            if (player != null)
             {
-                AlphaAttackPlayer();
-                player.PlayerCanAttack = true;
+                if (!player.PlayerCanAttack)
+                {
+                    AlphaAttackPlayer();
+                    player.PlayerCanAttack = true;
+                }
             }
+
 
 
             Debug.Log("health");
