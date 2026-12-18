@@ -1,12 +1,12 @@
-using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System;
 
-public class TPlayer : MonoBehaviour
+public class PST : MonoBehaviour
 {
+    GMT gm;
     public GameObject TopMoveUI;
     public GameObject BottomMoveUI;
     public GameObject LeftMoveUI;
@@ -29,6 +29,7 @@ public class TPlayer : MonoBehaviour
     public RightMoveDetector rightMoveDetection;
 
     public float health = 3f;
+    public float maxHealth = 3f;
 
     public GameObject[] EnemysAttackOutline;
 
@@ -48,16 +49,22 @@ public class TPlayer : MonoBehaviour
 
     public bool moved = false;
 
+    public bool PlayerCanAttack = true;
+
+    public Vector3 _healthBarOriginalScale;
+
+    [SerializeField] public Transform healthBar;
+
     private void Awake()
     {
-
+        _healthBarOriginalScale = healthBar.localScale;
     }
 
     void Start()
     {
         detectionOverlay = GameObject.FindGameObjectsWithTag("Move Spaces");
         EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
-
+        gm = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GMT>();
         DeactivateAllMoveUI();
         //DeactivateAllAttackUI();
 
@@ -66,13 +73,15 @@ public class TPlayer : MonoBehaviour
 
     void Update()
     {
-        if (health <= 0f) //New1 //Work's
+        if (health <= 0f) //player health/death
         {
-            GameObject.Find("GMT").GetComponent<GMT>().playerCount--; // ("GMT") has to be the name of the game object //update this in playerController
-
+            if (gm != null)
+            {
+                gm.playerCount--;
+            }
             Destroy(gameObject);
         }
-
+        UpdatePlayerHealthBar();
         //EnemysAttackOutline = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
 
         /*if (topMoveDetection.TopDetected)
@@ -115,25 +124,33 @@ public class TPlayer : MonoBehaviour
                 this.transform.position = LeftMoveUI.transform.position;
                 DeactivateAllMoveUI();
                 Debug.Log("Left Move UI Clicked");
+                PlayerCanAttack = false;
             }
+
             if (hit.collider != null && hit.collider.gameObject == RightMoveUI)
             {
                 this.transform.position = RightMoveUI.transform.position;
                 DeactivateAllMoveUI();
                 Debug.Log("Right Move UI Clicked");
+                PlayerCanAttack = false;
             }
+
             if (hit.collider != null && hit.collider.gameObject == TopMoveUI)
             {
                 this.transform.position = TopMoveUI.transform.position;
                 DeactivateAllMoveUI();
                 Debug.Log("Top Move UI Clicked");
+                PlayerCanAttack = false;
             }
+
             if (hit.collider != null && hit.collider.gameObject == BottomMoveUI)
             {
                 this.transform.position = BottomMoveUI.transform.position;
                 DeactivateAllMoveUI();
                 Debug.Log("Bottom Move UI Clicked");
+                PlayerCanAttack = false;
             }
+
             /*foreach (GameObject obj in EnemysAttackOutline)
             {
                 if (hit.collider != null && hit.collider.gameObject == obj)
@@ -164,68 +181,73 @@ public class TPlayer : MonoBehaviour
 
     public void Move()
     {
-        Debug.Log("Button First Check Passes");
-        /*if (topMoveDetection.TopDetected)
+        if (PlayerCanAttack)
         {
-            Debug.Log("Button ");
-        }*/
-        /*if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);*/
+            Debug.Log("Button First Check Passes");
+            /*if (topMoveDetection.TopDetected)
+            {
+                Debug.Log("Button ");
+            }*/
+            /*if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);*/
 
-        /*Vector2 detect = TopDetect.transform.position;
-        RaycastHit2D detection = Physics2D.Raycast(detect, Vector2.right, 1f, detectLayer);
+            /*Vector2 detect = TopDetect.transform.position;
+            RaycastHit2D detection = Physics2D.Raycast(detect, Vector2.right, 1f, detectLayer);
 
-        if(detection.collider != null)
-        {
-            Debug.Log("Ray Detected");
-        }*/
+            if(detection.collider != null)
+            {
+                Debug.Log("Ray Detected");
+            }*/
 
-        //if (hit.collider != null && hit.collider.gameObject == gameObject)
-        //{
-        shipClicked = !shipClicked;
-        Debug.Log("First Change:" + shipClicked);
-        foreach (GameObject detect in detectionOverlay)
-        {
-            detect.SetActive(true);
-        }
+            //if (hit.collider != null && hit.collider.gameObject == gameObject)
+            //{
 
-        if (topMoveDetection.TopDetected)
-            TopMoveUI.SetActive(shipClicked);
-        else
-            TopMoveUI.SetActive(false);
+            shipClicked = !shipClicked;
+            Debug.Log("First Change:" + shipClicked);
+            foreach (GameObject detect in detectionOverlay)
+            {
+                detect.SetActive(true);
+            }
 
-        if (bottomDetection.BottomDetected)
-            BottomMoveUI.SetActive(shipClicked);
-        else
-            BottomMoveUI.SetActive(false);
+            if (topMoveDetection.TopDetected)
+                TopMoveUI.SetActive(shipClicked);
+            else
+                TopMoveUI.SetActive(false);
 
-        if (leftMoveDetection.LeftDetected)
-            LeftMoveUI.SetActive(shipClicked);
-        else
-            LeftMoveUI.SetActive(false);
+            if (bottomDetection.BottomDetected)
+                BottomMoveUI.SetActive(shipClicked);
+            else
+                BottomMoveUI.SetActive(false);
 
-        if (rightMoveDetection.RightDetected)
-            RightMoveUI.SetActive(shipClicked);
-        else
-            RightMoveUI.SetActive(false);
-        shipClicked = !shipClicked;
-        Debug.Log("Second Change:" + shipClicked);
-        foreach (GameObject detect in detectionOverlay)
-        {
-            detect.SetActive(false);
+            if (leftMoveDetection.LeftDetected)
+                LeftMoveUI.SetActive(shipClicked);
+            else
+                LeftMoveUI.SetActive(false);
+
+            if (rightMoveDetection.RightDetected)
+                RightMoveUI.SetActive(shipClicked);
+            else
+                RightMoveUI.SetActive(false);
+            shipClicked = !shipClicked;
+            Debug.Log("Second Change:" + shipClicked);
+            foreach (GameObject detect in detectionOverlay)
+            {
+                detect.SetActive(false);
+            }
         }
     }
-
     public void Attack()
     {
-        foreach (GameObject obj in EnemysAttackOutline)
+        if (PlayerCanAttack)
         {
-            obj.SetActive(true);
-            Debug.Log("Right Button Clicked");
+            foreach (GameObject obj in EnemysAttackOutline)
+            {
+                obj.SetActive(true);
+                Debug.Log("Right Button Clicked");
+            }
         }
-
         /*foreach (GameObject obj in EnemysAttackOutline)
         {
             obj.SetActive(false);
@@ -240,17 +262,36 @@ public class TPlayer : MonoBehaviour
         }
     }*/
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    public void PlayerTakeDamage(/*float damage*/)
     {
-        if (collision.gameObject.tag == "Hazard")
-            Destroy(gameObject);
-    }
+        //if (_hasBeenCounted) return;
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.tag == "Hazard")
+        health -= 1;
+        health = Math.Max(health, 0);
+        UpdatePlayerHealthBar();
+
+        if (health <= 0)
         {
-            Destroy(gameObject);
+            //_hasBeenCounted = true;
+            //OnEnemyDestroyed?.Invoke(this);
+            gameObject.SetActive(false);
         }
     }
+
+    private void UpdatePlayerHealthBar()
+    {
+        float healthPercent = health / maxHealth;
+        Vector3 scale = _healthBarOriginalScale;
+        scale.x = _healthBarOriginalScale.x * healthPercent;
+        healthBar.localScale = scale;
+    }
+
+    public void InitializePlayer(/*float healthMultiplier*/)
+    {
+        //_hasBeenCounted = false;
+        //_maxLives = data.lives * healthMultiplier;
+        health = maxHealth;
+        UpdatePlayerHealthBar();
+    }
+
 }

@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class GMT : MonoBehaviour
 {
-    public ShipController player;
+    //ShipController player;
 
     public GameObject PauseMenu;
 
@@ -17,9 +17,9 @@ public class GMT : MonoBehaviour
 
     public EnemyShip enemy;
 
-    public int enemyCount = 0; //New2 //Update to main
+    public int enemyCount = 0;
 
-    public int playerCount = 0; //New1 //Work's
+    public int playerCount = 0; //player health/death
 
     void Start()
     {
@@ -27,7 +27,7 @@ public class GMT : MonoBehaviour
 
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
-            player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
+            //player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
             enemy = GameObject.FindGameObjectWithTag("Enemy Ship").GetComponent<EnemyShip>();
             PauseMenu = GameObject.FindGameObjectWithTag("Pause");
             //enemyHealthBar = GameObject.Find("Enemy Health Fill").GetComponent<Image>();
@@ -35,14 +35,16 @@ public class GMT : MonoBehaviour
 
             PauseMenu.SetActive(false);
 
-            enemyCount = GameObject.FindGameObjectsWithTag("Enemy Ship").Length; //New2 //Update to main
+            enemyCount = GameObject.FindGameObjectsWithTag("Enemy Ship").Length;
 
-            playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //New1 //Work's //update this in GameManager //Update to main
+            playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //player health/death
         }
     }
 
     void Update()
     {
+        playerCount = GameObject.FindGameObjectsWithTag("Player").Length; //player health/death
+
         if (SceneManager.GetActiveScene().buildIndex != 0)
         {
             if (paused)
@@ -51,7 +53,6 @@ public class GMT : MonoBehaviour
 
                 PauseMenu.SetActive(true);
             }
-
             else
             {
                 Time.timeScale = 1;
@@ -59,34 +60,36 @@ public class GMT : MonoBehaviour
                 PauseMenu.SetActive(false);
             }
 
-            if (playerCount <= 0) //New1 //Work's
+            if (playerCount <= 0) //player health/death
             {
                 LoadLevel(2);
             }
 
             //enemyHealthBar.fillAmount = (float)enemy.health / (float)enemy.maxHealth;
 
-            if (enemyCount <= 0) //New2 //Update to main
+            if (enemyCount <= 0)
             {
-                Debug.Log("hello");
-                // here you would put what happens when all enemies die weather go to next scene or start next wave/round foe example
                 LoadLevel(3);
             }
 
-            /*
+            /* 
+
             If you wanted to indicate some powerup in UI text do something like this
             if (player.jumpBoostActivated)
             {
                 boostText.text = "Jump Boost Activated";
 
                 healthBar.enabled = true;
-            }
 
+
+            }
             else
             {
                 boostText.text = "";
                 healthBar.enabled = false;
-            }*/
+            }
+
+            */
         }
     }
 

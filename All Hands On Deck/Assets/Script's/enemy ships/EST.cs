@@ -6,21 +6,20 @@ using UnityEngine.UI;
 
 public class EST : MonoBehaviour
 {
+    EnemyShip enemyShip;
+    public float health1 = 3f;
+    public float maxHealth1 = 3f;
+
     ShipController player;
 
-    AlphaEnemy1 alpha1;
+    //public GameObject HB;
 
-    public float health = 3f;
-    public float maxHealth = 3f;
+    public GameObject[] EAO1;
 
-    public bool enemyMoved = false;
+    public bool alphaBool = false;
 
-    public GameObject HB;
-
-    public GameObject[] EAO;
-
-    [SerializeField] public Transform healthBar;
-    public Vector3 _healthBarOriginalScale;
+    [SerializeField] public Transform healthBar1;
+    public Vector3 _healthBarOriginalScale1;
 
     public static System.Random AttackingRND = new System.Random();
     public static System.Random MovingRND = new System.Random();
@@ -28,73 +27,70 @@ public class EST : MonoBehaviour
     public int AttackingInt;
     public int MovingInt;
 
+
     private void Awake()
     {
-        _healthBarOriginalScale = healthBar.localScale;
+        _healthBarOriginalScale1 = healthBar1.localScale;
     }
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
-        EAO = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
-        //alpha1.healthBar1 = gameObject.transform.Find("Health_bar1");
-        DeactivateEAO();
-
+        //EAO1 = GameObject.Find("");
+        //enemyShip.DeactivateEAO();
         //GameObject p =
+        EAO1 = GameObject.FindGameObjectsWithTag("Enemy Attack Outline");
+        player = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
+        enemyShip = GameObject.Find("Enemy Ship").GetComponent<EnemyShip>();
 
-        Initialize();
+        Initialize1();
+
     }
 
     void Update()
     {
-        if (health > 0)
+        if (health1 > 0)
         {
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
                 RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);
 
-                foreach (GameObject obj in EAO)
+                foreach (GameObject obj in EAO1)
                 {
                     if (hit.collider != null && hit.collider.gameObject == obj)
                     {
-                        EnemyShip enemy = obj.GetComponentInParent<EnemyShip>();
-                        //AlphaEnemy1 ae1 = obj.GetComponentInParent<AlphaEnemy1>();
-
+                        AlphaEnemy1 enemy = obj.GetComponentInParent<AlphaEnemy1>();
                         if (enemy != null)
                         {
-                            TakeDamage();
+                            alphaBool = true;
+                            TakeDamage1();
                             //health -= 1;
                             Debug.Log("Enemy Clicked");
-                            DeactivateEAO();
-                        }
-
-                        if (alpha1 != null)
-                        {
-                            //alpha1.health1--;
-                            alpha1.TakeDamage1();
-                            //DeactivateEAO();
-                            Debug.Log("Alpha Enemy 1 was clicked");
+                            //if (enemyShip != null)
+                            //{
+                            /*foreach (GameObject obj in enemyShip.EAO)
+                            {
+                                Debug.Log("DisableNativeShip");
+                                obj.SetActive(false);
+                            }*/
+                            //}
+                            DeactivateEAO1();
+                            if (player != null)
+                            {
+                                player.PlayerCanAttack = false;
+                            }
                         }
                     }
-
-                    /*else
-                    {
-                    DeactivateEAO();
-                    if (alpha1 != null)
-                    alpha1.alphaBool = false;
-                    }*/
                 }
-
-                //player.health -= 2f;
-
             }
 
-            //player.health -= 2;
-            AttackPlayer(); 
+            if (!player.PlayerCanAttack)
+            {
+                AlphaAttackPlayer();
+                player.PlayerCanAttack = true;
+            }
 
-            //Debug.Log("health");
+            Debug.Log("health");
         }
-
         else
         {
             GameObject.Find("GMT").GetComponent<GMT>().enemyCount--; //New2 //might need to move
@@ -103,7 +99,62 @@ public class EST : MonoBehaviour
         }
     }
 
-    public void AttackPlayer() 
+    private void DeactivateEAO1()
+    {
+        foreach (GameObject obj in EAO1)
+        {
+            obj.SetActive(false);
+        }
+
+    }
+
+    /*public void Attack1()
+    {
+    Debug.Log("Right Click Works ?");
+    foreach (GameObject obj in EAO1)
+    {
+    obj.SetActive(true);
+    Debug.Log("Right Button Clicked");
+    }*/
+
+    public void TakeDamage1(/*float damage*/)
+    {
+        //if (_hasBeenCounted) return;
+        Debug.Log("TakeDamage1");
+        health1 -= 1;
+        health1 = Math.Max(health1, 0);
+        UpdateHealthBar1();
+
+        if (health1 <= 0)
+        {
+            //_hasBeenCounted = true;
+            //OnEnemyDestroyed?.Invoke(this);
+            gameObject.SetActive(false);
+        }
+    }
+
+    private void UpdateHealthBar1()
+    {
+        float healthPercent = health1 / maxHealth1;
+        Vector3 scale = _healthBarOriginalScale1;
+        scale.x = _healthBarOriginalScale1.x * healthPercent;
+        healthBar1.localScale = scale;
+    }
+
+    public void Initialize1(/*float healthMultiplier*/)
+    {
+        //_hasBeenCounted = false;
+        //_maxLives = data.lives * healthMultiplier;
+        health1 = maxHealth1;
+        UpdateHealthBar1();
+    }
+
+    public void test1(float test)
+    {
+        UpdateHealthBar1();
+    }
+
+    public void AlphaAttackPlayer()
     {
         AttackingInt = AttackingRND.Next(0, 2);
         //Debug.Log("Random Number: " +  AttackingInt);
@@ -115,96 +166,25 @@ public class EST : MonoBehaviour
             {
                 this.transform.localPosition += new Vector3(0f, 1f, 0f);
                 Debug.Log("Down");
-            }
 
+            }
             else if (MovingInt == 1)
             {
                 this.transform.localPosition -= new Vector3(0f, 1f, 0f);
                 Debug.Log("Up");
             }
-
             else if (MovingInt == 2)
             {
                 this.transform.localPosition += new Vector3(1f, 0f, 0f);
             }
-
             else if (MovingInt == 3)
             {
                 this.transform.localPosition -= new Vector3(1f, 0f, 0f);
             }
         }
-
         if (AttackingInt == 1)
         {
             player.health -= 1f;
         }
-    }
-
-    public void DeactivateEAO()
-    {
-        foreach (GameObject obj in EAO)
-        {
-            obj.SetActive(false);
-        }
-        /*foreach (GameObject obj in alpha1.EAO1)
-        {
-        obj.SetActive(false);
-        }*/
-    }
-
-    public void Attack()
-    {
-        Debug.Log("Right Click Works ?");
-        foreach (GameObject obj in EAO)
-        {
-            obj.SetActive(true);
-            Debug.Log("Right Button Clicked");
-        }
-        /*foreach (GameObject obj in alpha1.EAO1)
-        {
-        obj.SetActive(true);
-        }*/
-
-        /*foreach (GameObject obj in EnemysAttackOutline)
-        {
-        obj.SetActive(false);
-        }*/
-    }
-
-    public void TakeDamage(/*float damage*/)
-    {
-        //if (_hasBeenCounted) return;
-
-        health -= 1;
-        health = Math.Max(health, 0);
-        UpdateHealthBar();
-
-        if (health <= 0)
-        {
-            //_hasBeenCounted = true;
-            //OnEnemyDestroyed?.Invoke(this);
-            gameObject.SetActive(false);
-        }
-    }
-
-    private void UpdateHealthBar()
-    {
-        float healthPercent = health / maxHealth;
-        Vector3 scale = _healthBarOriginalScale;
-        scale.x = _healthBarOriginalScale.x * healthPercent;
-        healthBar.localScale = scale;
-    }
-
-    public void Initialize(/*float healthMultiplier*/)
-    {
-        //_hasBeenCounted = false;
-        //_maxLives = data.lives * healthMultiplier;
-        health = maxHealth;
-        UpdateHealthBar();
-    }
-
-    public void test(float test)
-    {
-        UpdateHealthBar();
     }
 }
